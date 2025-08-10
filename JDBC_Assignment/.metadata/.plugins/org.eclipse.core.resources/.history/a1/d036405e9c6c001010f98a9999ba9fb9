@@ -1,0 +1,78 @@
+package client;
+
+import java.util.*;
+import model.Department;
+import service.DepartmentService;
+import service.DepartmentServiceImpl;
+import exception.DepartmentNotFoundException;
+
+public class MainApp {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        DepartmentService service = new DepartmentService();
+
+        while (true) {
+            System.out.println("\n--- Department Management System ---");
+            System.out.println("1. Add Department");
+            System.out.println("2. Get Department by ID");
+            System.out.println("3. Get All Departments");
+            System.out.println("4. Update Department");
+            System.out.println("5. Delete Department");
+            System.out.println("6. Exit");
+            System.out.print("Choose an option: ");
+            int choice = sc.nextInt();
+
+            try {
+                switch (choice) {
+                    case 1:
+                        System.out.print("Enter Dept ID: ");
+                        int id = sc.nextInt();
+                        sc.nextLine(); // consume newline
+                        System.out.print("Enter Dept Name: ");
+                        String name = sc.nextLine();
+                        System.out.print("Enter Location: ");
+                        String loc = sc.nextLine();
+                        service.addDepartment(new Department(id, name, loc));
+                        System.out.println("Department Added.");
+                        break;
+                    case 2:
+                        System.out.print("Enter Dept ID: ");
+                        id = sc.nextInt();
+                        System.out.println(service.getDepartmentById(id));
+                        break;
+                    case 3:
+                        List<Department> list = service.getAllDepartments();
+                        for (Department d : list) {
+                            System.out.println(d);
+                        }
+                        break;
+                    case 4:
+                        System.out.print("Enter Dept ID to update: ");
+                        id = sc.nextInt();
+                        sc.nextLine();
+                        System.out.print("Enter New Name: ");
+                        name = sc.nextLine();
+                        System.out.print("Enter New Location: ");
+                        loc = sc.nextLine();
+                        service.updateDepartment(new Department(id, name, loc));
+                        System.out.println("Department Updated.");
+                        break;
+                    case 5:
+                        System.out.print("Enter Dept ID to delete: ");
+                        id = sc.nextInt();
+                        service.deleteDepartment(id);
+                        System.out.println("Department Deleted.");
+                        break;
+                    case 6:
+                        System.out.println("Exiting...");
+                        sc.close();
+                        return;
+                    default:
+                        System.out.println("Invalid option!");
+                }
+            } catch (DepartmentNotFoundException e) {
+                System.out.println("❌ " + e.getMessage());
+            }
+        }
+    }
+}
